@@ -3010,6 +3010,40 @@ h4 {
   }
 }
 
+/* Phones: less empty space between sections. Kept after the desktop values above,
+   which otherwise override the phone ones. */
+@media (max-width: 680px) {
+  :root {
+    --section-y: 48px;
+    --heading-gap: 28px;
+  }
+
+  .about-grid {
+    margin-bottom: 40px;
+  }
+
+  .hero-products {
+    margin-top: 36px;
+  }
+
+  .hero {
+    padding-top: 96px;
+    padding-bottom: 28px;
+  }
+
+  .page-hero {
+    padding: 104px 0 32px;
+  }
+
+  .page-hero + .section {
+    padding-top: 32px;
+  }
+
+  .footer {
+    padding-top: 40px;
+  }
+}
+
 /* Printing a legal document: plain black-on-white, no nav/footer/chrome. */
 @media print {
   .navbar,
