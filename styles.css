@@ -2950,6 +2950,66 @@ h4 {
   }
 }
 
+/* Phones: nothing wider than the screen, and smaller floating buttons. */
+@media (max-width: 960px) {
+  .hero-inner,
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .stack-deploy-options {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  .stack-deploy-options div {
+    white-space: normal;
+  }
+
+  .legal-content th,
+  .legal-content td {
+    padding: 6px;
+    overflow-wrap: break-word;
+  }
+
+  .legal-content table {
+    font-size: 12.5px;
+  }
+
+  .whatsapp-float {
+    right: 14px;
+    bottom: 14px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .whatsapp-float svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .chat-launcher {
+    right: 14px;
+    bottom: 70px;
+    justify-content: center;
+    width: 48px;
+    padding: 0;
+  }
+
+  .chat-launcher span {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
+  .legal-content th,
+  .legal-content td {
+    padding: 4px;
+    font-size: 11.5px;
+  }
+}
+
 /* Printing a legal document: plain black-on-white, no nav/footer/chrome. */
 @media print {
   .navbar,
