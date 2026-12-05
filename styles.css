@@ -3044,6 +3044,40 @@ h4 {
   }
 }
 
+/* Phones: tighter still above and below each part of the page. */
+@media (max-width: 680px) {
+  :root {
+    --section-y: 28px;
+    --heading-gap: 20px;
+  }
+
+  .hero {
+    min-height: 0;
+    padding-top: 84px;
+    padding-bottom: 16px;
+  }
+
+  .page-hero {
+    padding: 88px 0 20px;
+  }
+
+  .about-grid {
+    margin-bottom: 24px;
+  }
+
+  .hero-inner {
+    row-gap: 28px;
+  }
+
+  .hero-products {
+    margin-top: 20px;
+  }
+
+  .footer {
+    padding-top: 28px;
+  }
+}
+
 /* Printing a legal document: plain black-on-white, no nav/footer/chrome. */
 @media print {
   .navbar,
