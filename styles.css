@@ -3134,3 +3134,75 @@ h4 {
     border-bottom: 1px solid #111;
   }
 }
+
+/* ---------- Shine: lighter page, glossy buttons, lit card edges ---------- */
+
+body {
+  background:
+    radial-gradient(1200px 800px at 88% -8%, rgba(31, 90, 166, 0.06), transparent 60%),
+    radial-gradient(900px 700px at -8% 38%, rgba(232, 105, 30, 0.045), transparent 60%),
+    #fbfcff;
+  background-attachment: fixed;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 78% 18%, rgba(31, 90, 166, 0.07), transparent 55%),
+    radial-gradient(ellipse at 8% 85%, rgba(232, 105, 30, 0.055), transparent 50%);
+}
+
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #2c6fc4 0%, var(--blue) 55%, var(--blue-dark) 100%);
+  box-shadow: 0 6px 16px rgba(31, 90, 166, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(180deg, #3a7dd3 0%, #2160ae 55%, var(--blue-dark) 100%);
+  box-shadow: 0 10px 22px rgba(31, 90, 166, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+/* A light sweeps across the button on hover. */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.btn-primary:hover::after {
+  left: 130%;
+}
+
+.card,
+.stats-band,
+.vm-item,
+.industry-card,
+.why-item,
+.process-step,
+.project-featured,
+.spotlight-card {
+  background: linear-gradient(180deg, #ffffff 0%, #f6f9fe 100%);
+  box-shadow: 0 1px 2px rgba(15, 31, 61, 0.06), 0 8px 20px rgba(31, 90, 166, 0.06), inset 0 1px 0 #ffffff;
+}
+
+.card:hover,
+.industry-card:hover,
+.why-item:hover,
+.spotlight-card:hover {
+  border-color: rgba(31, 90, 166, 0.3);
+  box-shadow: 0 2px 4px rgba(15, 31, 61, 0.06), 0 14px 30px rgba(31, 90, 166, 0.13), inset 0 1px 0 #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary::after {
+    display: none;
+  }
+}
