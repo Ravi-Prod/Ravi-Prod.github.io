@@ -170,72 +170,81 @@
 // Print buttons (no inline onclick: the Content-Security-Policy runs only this site's files).
 document.querySelectorAll("[data-print]").forEach((button) => button.addEventListener("click", () => window.print()));
 
-// Hero carousel: one product per slide, every 6 seconds (a plain switch,
-// no fade, for people who prefer reduced motion); the Pause button stops it,
-// and it waits while the pointer is over it, while a keyboard user is in it,
-// and while the tab is hidden. Arrows, dots, arrow keys and swipe.
+// Hero: photo slides that scroll sideways every 6 seconds. The Pause button
+// stops them. They wait while the pointer is over the
+// words, while a keyboard user is inside, and while the tab is hidden, and
+// do not start by themselves for people who prefer reduced motion.
+// Arrows, dots, arrow keys and swipe.
 (function () {
   const root = document.querySelector("[data-carousel]");
   if (!root) return;
+  const track = root.querySelector("[data-track]");
   const slides = Array.from(root.querySelectorAll("[data-slide]"));
   const dots = Array.from(root.querySelectorAll("[data-dot]"));
-  const url = root.querySelector("[data-carousel-url]");
-  const title = root.querySelector("[data-carousel-title]");
-  const line = root.querySelector("[data-carousel-line]");
   const toggle = root.querySelector("[data-toggle]");
-  let current = 0;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let current = -1;
   let timer = null;
   let hovering = false;
   let keyboardInside = false;
-  let stopped = false;
+  let stopped = reduced;
 
-  function show(index) {
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
-      slide.classList.toggle("is-active", i === current);
-      slide.setAttribute("aria-hidden", i === current ? "false" : "true");
-    });
+  function mark(index) {
+    if (index === current) return;
+    current = index;
+    slides.forEach((slide, i) => { slide.inert = i !== current; });
     dots.forEach((dot, i) => {
       dot.classList.toggle("is-active", i === current);
       if (i === current) dot.setAttribute("aria-current", "true");
       else dot.removeAttribute("aria-current");
     });
-    const slide = slides[current];
-    url.textContent = slide.dataset.url;
-    title.textContent = slide.dataset.title;
-    line.textContent = slide.dataset.line;
   }
 
   function schedule() {
-    if (timer) window.clearInterval(timer);
+    if (timer) window.clearTimeout(timer);
     timer = null;
     if (stopped || hovering || keyboardInside || document.hidden) return;
-    timer = window.setInterval(() => show(current + 1), 6000);
+    timer = window.setTimeout(() => go(current + 1), 6000);
   }
 
   function go(index) {
-    show(index);
+    const next = (index + slides.length) % slides.length;
+    track.scrollTo({ left: next * track.clientWidth, behavior: reduced ? "auto" : "smooth" });
     schedule();
   }
+
+  function showToggle() {
+    root.classList.toggle("is-stopped", stopped);
+    toggle.setAttribute("aria-label", stopped ? "Play the moving content" : "Pause the moving content");
+  }
+
+  track.addEventListener("scroll", () => {
+    mark(Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth))));
+    schedule();
+  }, { passive: true });
+  window.addEventListener("resize", () => {
+    track.scrollTo({ left: current * track.clientWidth, behavior: "auto" });
+  });
 
   root.querySelector("[data-prev]").addEventListener("click", () => go(current - 1));
   root.querySelector("[data-next]").addEventListener("click", () => go(current + 1));
   dots.forEach((dot) => dot.addEventListener("click", () => go(Number(dot.dataset.dot))));
   toggle.addEventListener("click", () => {
     stopped = !stopped;
-    root.classList.toggle("is-stopped", stopped);
-    toggle.setAttribute("aria-pressed", stopped ? "true" : "false");
-    toggle.setAttribute("aria-label", stopped ? "Play the slides" : "Pause the slides");
+    showToggle();
     schedule();
   });
 
   root.addEventListener("keydown", (event) => {
-    if (event.key === "ArrowLeft") go(current - 1);
-    if (event.key === "ArrowRight") go(current + 1);
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    go(current + (event.key === "ArrowRight" ? 1 : -1));
   });
 
-  root.addEventListener("mouseenter", () => { hovering = true; schedule(); });
-  root.addEventListener("mouseleave", () => { hovering = false; schedule(); });
+  root.querySelectorAll(".hs-copy > *").forEach((part) => {
+    part.addEventListener("mouseenter", () => { hovering = true; schedule(); });
+    part.addEventListener("mouseleave", () => { hovering = false; schedule(); });
+  });
   // Only keyboard focus waits (a mouse click leaves focus on the button).
   root.addEventListener("focusin", (event) => {
     keyboardInside = event.target.matches(":focus-visible");
@@ -244,15 +253,68 @@ document.querySelectorAll("[data-print]").forEach((button) => button.addEventLis
   root.addEventListener("focusout", () => { keyboardInside = false; schedule(); });
   document.addEventListener("visibilitychange", schedule);
 
-  let touchX = null;
-  const track = root.querySelector(".carousel-track");
-  track.addEventListener("touchstart", (event) => { touchX = event.touches[0].clientX; }, { passive: true });
-  track.addEventListener("touchend", (event) => {
-    if (touchX === null) return;
-    const dx = event.changedTouches[0].clientX - touchX;
-    touchX = null;
-    if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
-  });
-
+  mark(0);
+  showToggle();
   schedule();
+})();
+
+// Home modules: the circle lights one module at a time, every 4 seconds,
+// only while it is on screen. A tap, Previous or Next shows one and stops it.
+(function () {
+  const root = document.querySelector("[data-modules]");
+  if (!root) return;
+  const nodes = Array.from(root.querySelectorAll(".mc-node"));
+  const panels = Array.from(root.querySelectorAll(".mc-panel"));
+  const group = root.querySelector(".mc-lines g");
+  const toggle = root.querySelector('[data-mc="0"]');
+  const lines = nodes.map((node, i) => {
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    const angle = ((i * 360 / nodes.length - 90) * Math.PI) / 180;
+    line.setAttribute("x1", 50);
+    line.setAttribute("y1", 50);
+    line.setAttribute("x2", 50 + 40 * Math.cos(angle));
+    line.setAttribute("y2", 50 + 40 * Math.sin(angle));
+    group.append(line);
+    return line;
+  });
+  let current = 0;
+  let timer = null;
+  let visible = false;
+  let stopped = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function show(index) {
+    current = (index + nodes.length) % nodes.length;
+    [nodes, lines].forEach((list) => list.forEach((item, i) => {
+      item.classList.toggle("on", i === current);
+      item.classList.toggle("done", i < current);
+    }));
+    nodes.forEach((node, i) => node.setAttribute("aria-pressed", String(i === current)));
+    panels.forEach((panel, i) => panel.classList.toggle("on", i === current));
+    root.querySelector("[data-count]").textContent = `${current + 1} of ${nodes.length}`;
+  }
+
+  function schedule() {
+    window.clearTimeout(timer);
+    root.classList.toggle("is-stopped", stopped);
+    toggle.setAttribute("aria-label", stopped ? "Play the modules" : "Pause the modules");
+    if (stopped || !visible || document.hidden) return;
+    timer = window.setTimeout(() => { show(current + 1); schedule(); }, 4000);
+  }
+
+  function pick(index) {
+    stopped = true;
+    show(index);
+    schedule();
+  }
+
+  nodes.forEach((node, i) => node.addEventListener("click", () => pick(i)));
+  root.querySelector('[data-mc="-1"]').addEventListener("click", () => pick(current - 1));
+  root.querySelector('[data-mc="1"]').addEventListener("click", () => pick(current + 1));
+  toggle.addEventListener("click", () => { stopped = !stopped; schedule(); });
+  document.addEventListener("visibilitychange", schedule);
+  new IntersectionObserver((entries) => {
+    visible = entries[entries.length - 1].isIntersecting;
+    schedule();
+  }, { threshold: 0.35 }).observe(root);
+  show(0);
 })();
