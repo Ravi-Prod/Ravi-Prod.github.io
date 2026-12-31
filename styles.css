@@ -6068,3 +6068,73 @@ body {
     font-size: 14px;
   }
 }
+
+/* Brochure button: solid blue, so it stands out beside the orange demo buttons. */
+@media screen {
+  .hx .btn.hx-ghost {
+    border: 2px solid #0b48c2;
+    background: #0b48c2;
+    color: #fff;
+  }
+
+  .hx .btn.hx-ghost:hover {
+    border-color: #06205c;
+    background: #06205c;
+    color: #fff;
+  }
+}
+
+/* Headings: logo blue, with the key words in orange. */
+@media screen {
+  .hs-copy h1,
+  .hs-copy h2,
+  .hx h2,
+  .mc h2,
+  .cv-head h2,
+  .hx-contact h2,
+  .page-hero h1,
+  .notfound.has-photo h2 {
+    color: #0b3fae;
+  }
+
+  .hs-copy h1 em,
+  .hs-copy h2 em,
+  .hx h2 em,
+  .mc h2 em,
+  .cv-head h2 em,
+  .hx-contact h2 em {
+    color: #e06f00;
+  }
+}
+
+/* Camera markings: people in green, vehicles in orange. */
+@media screen {
+  .cv-box {
+    border: 3px solid #1fb45a;
+  }
+
+  .cv-box i {
+    background: #0f7a38;
+    color: #fff;
+  }
+
+  .cv-box.cv-vehicle {
+    border-color: #f7931e;
+  }
+
+  .cv-box.cv-vehicle i {
+    background: #f7931e;
+    color: #06205c;
+  }
+}
+
+/* Camera photos: richer colour, and markings that stay on. */
+@media screen {
+  .cv-feed img {
+    filter: saturate(1.25) contrast(1.06);
+  }
+
+  .cv-box {
+    animation: none;
+  }
+}
