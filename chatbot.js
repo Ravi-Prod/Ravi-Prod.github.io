@@ -12,48 +12,48 @@
   var PRODUCTS = {
     clinic: {
       name: "Nextosis Clinic",
-      text: "Nextosis Clinic runs an outpatient clinic: patient registration, appointments, triage and vitals, doctor consultations, e-prescriptions, lab orders and results, pharmacy, and billing.",
+      text: "Nextosis Clinic keeps an outpatient clinic running smoothly, from the front desk to the doctor. We can show you the details in a live demo.",
       link: "#nextosis-clinic"
     },
     hospital: {
       name: "Nextosis Hospital",
-      text: "Nextosis Hospital covers inpatient care: admissions, wards, rooms and beds, bed transfers, doctor rounds, nursing charts, medication administration, discharge summaries, and nurse rostering.",
+      text: "Nextosis Hospital looks after the whole inpatient stay, from admission to discharge. We can show you the details in a live demo.",
       link: "#nextosis-hospital"
     },
     queue: {
       name: "Nextosis Queue",
-      text: "Nextosis Queue is token-based queue management for hospitals, banks and government service centres: self-service kiosks, counter and display screens with voice calling, priority for senior citizens, patient flow routing, and wait-time estimates.",
+      text: "Nextosis Queue keeps waiting rooms calm in hospitals, banks and government offices. We can show you the details in a live demo.",
       link: "#nextosis-queue"
     },
     secure: {
       name: "Nextosis Secure",
-      text: "Nextosis Secure connects your on-site NVRs, cameras and access controllers through a secure, outbound-only Site Agent. It includes video analytics, number plate recognition, occupancy and traffic counts, alarms, incidents, and guard patrols with checkpoint scanning.",
+      text: "Nextosis Secure works with the cameras you already have and tells you when something needs attention. We can show you the details in a live demo.",
       link: "#nextosis-secure"
     },
     visitor: {
       name: "Nextosis Visitor",
-      text: "Nextosis Visitor handles visitor registration, digital passes, access groups and schedules, and vehicle entry and presence tracking at the gate.",
+      text: "Nextosis Visitor welcomes guests quickly and tells you who is inside. We can show you the details in a live demo.",
       link: "#nextosis-visitor"
     },
     workforce: {
       name: "Nextosis Workforce",
-      text: "Nextosis Workforce takes staff attendance from biometric terminals and GPS check-in on the mobile app, with face verification, field duty tracking, shifts, holidays and leave across departments and locations.",
+      text: "Nextosis Workforce gives you attendance you can trust, on site and in the field. We can show you the details in a live demo.",
       link: "#nextosis-workforce",
       form: "Nextosis Workforce (HR attendance)"
     },
     inventory: {
       name: "Nextosis Asset & Inventory",
-      text: "Nextosis Asset & Inventory manages stock across warehouses: suppliers, purchases, goods receipts, batch tracking, stock transfers and adjustments.",
+      text: "Nextosis Asset & Inventory helps you keep the right stock without the surprises. We can show you the details in a live demo.",
       link: "#nextosis-asset-inventory"
     },
     ai: {
       name: "Nextosis AI & Integration",
-      text: "Nextosis AI & Integration adds OCR and document processing, AI chat over your own knowledge base, and predictions, with open integration through REST APIs, API keys, webhooks, HL7, FHIR and MQTT.",
+      text: "Nextosis AI & Integration cuts routine typing and connects with the software you already use. We can show you the details in a live demo.",
       link: "#nextosis-ai-integration"
     },
     mobile: {
       name: "Nextosis Mobile",
-      text: "Nextosis Mobile is the Android and iPhone app for staff, with Face ID and fingerprint unlock, role-based home screens, GPS attendance, and a mobile Doctor Desk.",
+      text: "Nextosis Mobile brings Nextosis to Android and iPhone for staff away from the desk. We can show you the details in a live demo.",
       link: "#nextosis-mobile",
       form: "Not sure yet"
     }
@@ -245,13 +245,13 @@
         return;
       case "deploy":
         say(
-          "Both. You can use Nextosis Platform as SaaS on our cloud, or install it on your own servers (on-premises). On-site devices like CCTV recorders, access controllers and biometric terminals connect through a Site Agent that only makes outbound connections, so no ports need opening."
+          "Both. Use Nextosis on our cloud, or install it on your own servers. The features and support are the same."
         );
         offer(["Security & data", "Book a demo", "Products"]);
         return;
       case "trust":
         say(
-          "Security is built into the core: all traffic over HTTPS, sensitive data encrypted at rest, two-step sign-in, account lockout, role-based permissions for every screen and action, an audit trail, and each organization's records kept separate.",
+          "Patient and staff records stay private, only the right people can see them, and they are backed up. Our team can explain more on a call.",
           { href: "#security", text: "Read about security" }
         );
         offer(["Cloud or own servers?", "Book a demo", "Products"]);
@@ -268,7 +268,7 @@
         return;
       case "hardware":
         say(
-          "We connect the hardware you already run, or help you choose it: CCTV recorders and cameras, access controllers, biometric attendance terminals, token kiosks and printers, and display screens."
+          "We work with most cameras, attendance machines, printers and screens you already have, or help you choose new ones."
         );
         offer(["Secure", "Queue", "Workforce", "Book a demo"]);
         return;

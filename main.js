@@ -355,3 +355,59 @@ document.querySelectorAll("[data-print]").forEach((button) => button.addEventLis
   }, { threshold: 0.35 }).observe(root);
   show(0);
 })();
+
+// Home department tour: one app screen per desk, changing every 5 seconds
+// while on screen. A tap or an arrow key shows one and stops it.
+(function () {
+  const root = document.querySelector("[data-tour]");
+  if (!root) return;
+  const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(root.querySelectorAll('[role="tabpanel"]'));
+  const strip = root.querySelector(".tour-tabs");
+  const line = root.querySelector(".tour-done");
+  let current = 0;
+  let timer = null;
+  let visible = false;
+  let stopped = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function show(index) {
+    current = (index + tabs.length) % tabs.length;
+    tabs.forEach((tab, i) => {
+      tab.setAttribute("aria-selected", String(i === current));
+      tab.tabIndex = i === current ? 0 : -1;
+      panels[i].hidden = i !== current;
+    });
+    line.style.strokeDasharray = `${((current + 1) * 700) / tabs.length} 800`;
+    const tab = tabs[current];
+    strip.scrollTo({ left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2, behavior: stopped ? "auto" : "smooth" });
+  }
+
+  function schedule() {
+    window.clearTimeout(timer);
+    if (stopped || !visible || document.hidden) return;
+    timer = window.setTimeout(() => { show(current + 1); schedule(); }, 5000);
+  }
+
+  function stop() {
+    stopped = true;
+    schedule();
+  }
+
+  tabs.forEach((tab, i) => tab.addEventListener("click", () => { stop(); show(i); }));
+  strip.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    stop();
+    show(current + (event.key === "ArrowRight" ? 1 : -1));
+    tabs[current].focus();
+  });
+  root.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") { visible = false; schedule(); } });
+  root.addEventListener("pointerleave", (event) => { if (event.pointerType === "mouse") { visible = true; schedule(); } });
+  root.addEventListener("focusin", (event) => { if (event.target.matches(":focus-visible")) stop(); });
+  document.addEventListener("visibilitychange", schedule);
+  new IntersectionObserver((entries) => {
+    visible = entries[entries.length - 1].isIntersecting;
+    schedule();
+  }, { threshold: 0.4 }).observe(root);
+  show(0);
+})();
