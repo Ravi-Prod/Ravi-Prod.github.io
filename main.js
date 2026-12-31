@@ -3,7 +3,44 @@
   var toggle = document.getElementById("navToggle");
   var links = document.getElementById("navLinks");
 
+  // Drop-down menus: open on a tap or click (and, on wide screens, when the
+  // pointer is over them, in the styles). One is open at a time.
+  var groups = Array.from(links.querySelectorAll(".has-menu"));
+
+  function openGroup(group) {
+    groups.forEach(function (item) {
+      var on = item === group;
+      item.classList.toggle("is-open", on);
+      item.querySelector(".nav-top").setAttribute("aria-expanded", on ? "true" : "false");
+    });
+  }
+
+  groups.forEach(function (group) {
+    group.querySelector(".nav-top").addEventListener("click", function () {
+      openGroup(group.classList.contains("is-open") ? null : group);
+    });
+    // After a choice, keep the menu shut until the pointer leaves it.
+    group.addEventListener("click", function (event) {
+      if (event.target.closest(".nav-sub a")) {
+        group.classList.add("is-chosen");
+        if (document.activeElement) document.activeElement.blur();
+      }
+    });
+    group.addEventListener("mouseleave", function () { group.classList.remove("is-chosen"); });
+    // Wide screens only: on a phone, closing here would move the next button
+    // away from under the finger.
+    group.addEventListener("focusout", function (event) {
+      if (!window.matchMedia("(min-width: 1351px)").matches) return;
+      if (event.relatedTarget && !group.contains(event.relatedTarget) && group.classList.contains("is-open")) openGroup(null);
+    });
+  });
+
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest(".has-menu")) openGroup(null);
+  });
+
   function closeMenu() {
+    openGroup(null);
     links.classList.remove("open");
     toggle.setAttribute("aria-expanded", "false");
   }

@@ -26,7 +26,7 @@
     <meta name="twitter:image" content="https://nextosis.com/og-image.png" />
 
     <link rel="stylesheet" href="/fonts/inter.css" />
-    <link rel="stylesheet" href="styles.css?v=36" />
+    <link rel="stylesheet" href="styles.css?v=37" />
     <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" />
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <script type="application/ld+json">
@@ -67,11 +67,51 @@
         </button>
 
         <ul class="nav-links" id="navLinks">
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Products</a></li>
+          <li class="has-menu">
+            <button type="button" class="nav-top" aria-expanded="false" aria-controls="menu-about">About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <ul class="nav-sub" id="menu-about">
+              <li><a href="#about">Who we are</a></li>
+              <li><a href="#process">How we work</a></li>
+              <li><a href="#why-us">Why Nextosis</a></li>
+            </ul>
+          </li>
+          <li class="has-menu">
+            <button type="button" class="nav-top" aria-expanded="false" aria-controls="menu-products">Products<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <ul class="nav-sub nav-sub-wide" id="menu-products">
+              <li><a href="#modules">All modules<small>See how they connect</small></a></li>
+              <li><a href="#nextosis-clinic">Clinic<small>Registration to prescription</small></a></li>
+              <li><a href="#nextosis-hospital">Hospital<small>Admission to discharge</small></a></li>
+              <li><a href="#nextosis-lab">Lab<small>Order to signed report</small></a></li>
+              <li><a href="#nextosis-pharmacy">Pharmacy<small>Counter, bill and stock</small></a></li>
+              <li><a href="#nextosis-queue">Queue<small>Tokens and waiting halls</small></a></li>
+              <li><a href="#nextosis-secure">Secure<small>Cameras and guard rounds</small></a></li>
+              <li><a href="#nextosis-visitor">Visitor<small>Passes at the gate</small></a></li>
+              <li><a href="#nextosis-workforce">Workforce<small>Rota and attendance</small></a></li>
+              <li><a href="#nextosis-asset-inventory">Asset &amp; Inventory<small>Stock and equipment</small></a></li>
+              <li><a href="#nextosis-ai-integration">AI<small>Help built into the system</small></a></li>
+              <li><a href="#nextosis-mobile">Mobile<small>For staff on the move</small></a></li>
+            </ul>
+          </li>
           <li><a href="#platform">Platform</a></li>
-          <li><a href="#security">Security</a></li>
-          <li><a href="#industries">Industries</a></li>
+          <li class="has-menu">
+            <button type="button" class="nav-top" aria-expanded="false" aria-controls="menu-security">Security<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <ul class="nav-sub" id="menu-security">
+              <li><a href="#cctv">CCTV Analytics<small>Vehicles, queues, crowds</small></a></li>
+              <li><a href="#nextosis-secure">Guard rounds<small>Proved by checkpoint scans</small></a></li>
+              <li><a href="#security">Data security<small>How records are protected</small></a></li>
+            </ul>
+          </li>
+          <li class="has-menu">
+            <button type="button" class="nav-top" aria-expanded="false" aria-controls="menu-industries">Industries<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+            <ul class="nav-sub" id="menu-industries">
+              <li><a href="#industry-hospitals">Clinics &amp; Hospitals</a></li>
+              <li><a href="#industry-warehouses">Warehouses &amp; Distribution</a></li>
+              <li><a href="#industry-offices">Corporate Offices &amp; Campuses</a></li>
+              <li><a href="#industry-government">Government &amp; Public Services</a></li>
+              <li><a href="#industry-banking">Banking &amp; Finance</a></li>
+              <li><a href="#industry-residential">Residential &amp; Gated Communities</a></li>
+            </ul>
+          </li>
           <li><a href="#services">Services</a></li>
           <li><a href="careers.html">Careers</a></li>
           <li><a href="/blog/">Blog</a></li>
@@ -132,7 +172,7 @@
         </div>
         <div class="hs-slide" data-slide role="group" aria-roledescription="slide" aria-label="4 of 5: Pharmacy and billing">
           <div class="hs-photo">
-            <img src="img/people/pharmacy.webp" alt="A pharmacist standing at the counter of his medical shop" width="1500" height="1122" style="object-position: 45% 30%" loading="lazy" />
+            <img src="img/people/pharmacy-team.webp" alt="Two pharmacists talking over a prescription" width="1340" height="1117" style="object-position: 50% 30%" loading="lazy" />
           </div>
           <div class="hs-copy">
             <span class="hs-eyebrow">Pharmacy and billing</span>
@@ -184,12 +224,12 @@
 <div class="mc-text"><h2>Eleven modules. One system.</h2><p class="mc-lead">They work together. Tap any one to see what it does.</p><div class="mc-panels"><div class="mc-panel" data-p="0"><img loading="lazy" src="img/modules/clinic.webp" alt="Doctor examining a patient" width="720" height="520"><div><h3>Nextosis Clinic</h3><p>Registration, fee, prescription and lab orders, starting from one screen.</p><a href="#nextosis-clinic">See details</a></div></div>
         <div class="mc-panel" data-p="1"><img loading="lazy" src="img/modules/hospital.webp" alt="Doctor measuring blood pressure" width="720" height="520"><div><h3>Nextosis Hospital</h3><p>Bed, notes, consent forms and charges stay together from admission to discharge.</p><a href="#nextosis-hospital">See details</a></div></div>
         <div class="mc-panel" data-p="2"><img loading="lazy" src="img/modules/lab.webp" alt="Lab technician working at an analyser" width="720" height="520"><div><h3>Nextosis Lab</h3><p>Every test is followed from the doctor's order to the sample and the signed report.</p><a href="#nextosis-lab">See details</a></div></div>
-        <div class="mc-panel" data-p="3"><img loading="lazy" src="img/modules/pharmacy.webp" alt="Pharmacist at the counter of his medical shop" width="720" height="520"><div><h3>Nextosis Pharmacy</h3><p>The doctor's prescription reaches the counter, and every medicine goes on the bill at your price.</p><a href="#nextosis-pharmacy">See details</a></div></div>
+        <div class="mc-panel" data-p="3"><img loading="lazy" src="img/modules/pharmacy-team.webp" alt="Two pharmacists talking over a prescription" width="720" height="520"><div><h3>Nextosis Pharmacy</h3><p>The doctor's prescription reaches the counter, and every medicine goes on the bill at your price.</p><a href="#nextosis-pharmacy">See details</a></div></div>
         <div class="mc-panel" data-p="4"><img loading="lazy" src="img/modules/queue.webp" alt="Visitors at a reception counter" width="720" height="520"><div><h3>Nextosis Queue</h3><p>Patients see their token and wait calmly while each desk calls the next one.</p><a href="#nextosis-queue">See details</a></div></div>
         <div class="mc-panel" data-p="5"><img loading="lazy" src="img/modules/secure.webp" alt="Security guard from behind" width="720" height="520"><div><h3>Nextosis Secure</h3><p>Your cameras send alerts, and guards prove each round with a scan.</p><a href="#nextosis-secure">See details</a></div></div>
         <div class="mc-panel" data-p="6"><img loading="lazy" src="img/modules/visitor.webp" alt="Guards at a glass entrance" width="720" height="520"><div><h3>Nextosis Visitor</h3><p>Every visitor and attendant gets a pass, from check-in to check-out.</p><a href="#nextosis-visitor">See details</a></div></div>
         <div class="mc-panel" data-p="7"><img loading="lazy" src="img/modules/workforce.webp" alt="Staff member working at a computer" width="720" height="520"><div><h3>Nextosis Workforce</h3><p>Shift rotas and attendance checked by location and face.</p><a href="#nextosis-workforce">See details</a></div></div>
-        <div class="mc-panel" data-p="8"><img loading="lazy" src="img/modules/inventory.webp" alt="Staff member beside shelves of stock" width="720" height="520"><div><h3>Nextosis Asset &amp; Inventory</h3><p>Know what stock and equipment you have, and where it is.</p><a href="#nextosis-asset-inventory">See details</a></div></div>
+        <div class="mc-panel" data-p="8"><img loading="lazy" src="img/modules/stock.webp" alt="Shopkeeper in front of full shelves" width="720" height="520"><div><h3>Nextosis Asset &amp; Inventory</h3><p>Know what stock and equipment you have, and where it is.</p><a href="#nextosis-asset-inventory">See details</a></div></div>
         <div class="mc-panel" data-p="9"><img loading="lazy" src="img/modules/ai.webp" alt="Doctor at her desk with a laptop" width="720" height="520"><div><h3>Nextosis AI</h3><p>Documents read automatically, and answers from your own hospital policies.</p><a href="#nextosis-ai-integration">See details</a></div></div>
         <div class="mc-panel" data-p="10"><img loading="lazy" src="img/modules/mobile.webp" alt="Staff member showing a tablet" width="720" height="520"><div><h3>Nextosis Mobile</h3><p>The same system on the phone, for staff away from the desk.</p><a href="#nextosis-mobile">See details</a></div></div></div>
         <div class="mc-ctl"><button type="button" data-mc="-1" aria-label="Previous module"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -529,6 +569,75 @@
       </div>
     </section>
 
+    <section id="cctv" class="cv">
+      <div class="container">
+        <div class="cv-head">
+          <h2>CCTV that tells you when to look</h2>
+          <p>Nextosis works with the cameras you already have. The video stays in your building, and you get only the alerts and counts that matter.</p>
+        </div>
+        <ul class="cv-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg><h3>Vehicle identification</h3><p>Car, bike, bus or truck, with the number plate and the time.</p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="8" r="2.3"/><circle cx="12" cy="8" r="2.3"/><circle cx="18.5" cy="8" r="2.3"/><path d="M2.5 18v-2a3 3 0 0 1 6 0v2M9 18v-2a3 3 0 0 1 6 0v2M15.5 18v-2a3 3 0 0 1 6 0v2"/></svg><h3>Queue counts</h3><p>How many people are waiting at each counter, right now.</p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></svg><h3>Crowd alerts</h3><p>A message when a hall, lobby or gate gets too full.</p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4H5v16h8M10 12h11M17 8l4 4-4 4"/></svg><h3>Unauthorised entry and exit</h3><p>A message when someone enters or leaves an area they should not.</p></li>
+        </ul>
+        <div class="cv-grid">
+          <article class="cv-tile">
+            <div class="cv-feed">
+              <img src="img/cctv/house.webp" alt="A driver and a van outside a house" width="1100" height="733" loading="lazy" />
+              <div class="cv-marks" aria-hidden="true"><span class="cv-box" style="left:54.5%;top:28%;width:44.5%;height:62%;--n:0"><i>Vehicle</i></span><span class="cv-box" style="left:68%;top:41%;width:18%;height:57%;--n:1"><i>Person</i></span></div>
+              <span class="cv-cam">Front gate</span>
+            </div>
+            <div class="cv-text">
+              <h3>Homes</h3>
+              <p>Know who is at your gate, even when you are away.</p>
+              <ul><li>An alert when someone enters or leaves at a time you choose</li><li>Each car and bike identified as it comes and goes</li><li>Number plates noted with time in and time out</li></ul>
+            </div>
+          </article>
+          <article class="cv-tile">
+            <div class="cv-feed">
+              <img src="img/cctv/hotel.webp" alt="A guest and staff at a hotel reception desk" width="1100" height="733" loading="lazy" />
+              <div class="cv-marks" aria-hidden="true"><span class="cv-box" style="left:24%;top:8%;width:24%;height:91%;--n:0"><i>Person</i></span><span class="cv-box" style="left:48%;top:38%;width:9%;height:23%;--n:1"></span><span class="cv-box" style="left:69%;top:20%;width:22%;height:79%;--n:2"><i>Person</i></span></div>
+              <span class="cv-cam">Reception</span>
+            </div>
+            <div class="cv-text">
+              <h3>Hotels</h3>
+              <p>See when the front desk needs more hands.</p>
+              <ul><li>Queue counts at reception, and an alert when it gets crowded</li><li>Guest counts for each camera, through the day</li><li>A parking log of arrival, departure and time parked</li></ul>
+            </div>
+          </article>
+          <article class="cv-tile">
+            <div class="cv-feed">
+              <img src="img/cctv/office.webp" alt="People waiting and talking in an office lobby" width="1100" height="733" loading="lazy" />
+              <div class="cv-marks" aria-hidden="true"><span class="cv-box" style="left:7.5%;top:47%;width:23%;height:50%;--n:0"><i>Person</i></span><span class="cv-box" style="left:18.5%;top:51%;width:24%;height:46%;--n:1"></span><span class="cv-box" style="left:52.5%;top:32%;width:13%;height:63%;--n:2"><i>Person</i></span><span class="cv-box" style="left:66%;top:36%;width:12.5%;height:59%;--n:3"></span><span class="cv-box" style="left:80%;top:24%;width:13%;height:73%;--n:4"><i>Person</i></span></div>
+              <span class="cv-cam">Main lobby</span>
+            </div>
+            <div class="cv-text">
+              <h3>Offices</h3>
+              <p>Know how busy the office is, and who stays late.</p>
+              <ul><li>An alert for unauthorised entry or exit, day or night</li><li>People counts for each floor or entrance</li><li>Number plates recognised at the parking gate</li></ul>
+            </div>
+          </article>
+          <article class="cv-tile">
+            <div class="cv-feed">
+              <img src="img/cctv/hospital.webp" alt="Visitors at a hospital registration desk" width="1100" height="733" loading="lazy" />
+              <div class="cv-marks" aria-hidden="true"><span class="cv-box" style="left:1%;top:3%;width:32%;height:93%;--n:0"><i>Person</i></span><span class="cv-box" style="left:32%;top:13%;width:13%;height:50%;--n:1"><i>Person</i></span><span class="cv-box" style="left:43%;top:15%;width:47%;height:83%;--n:2"><i>Person</i></span></div>
+              <span class="cv-cam">Registration</span>
+            </div>
+            <div class="cv-text">
+              <h3>Hospitals</h3>
+              <p>Shorter waits, and safer wards at night.</p>
+              <ul><li>Queue counts at each counter, and an alert when the hall is too full</li><li>An alert for unauthorised entry to wards or the medicine store</li><li>Vehicles identified at the main gate</li></ul>
+            </div>
+          </article>
+        </div>
+        <div class="cv-foot">
+          <a href="#contact" class="btn hs-btn-main">Request a CCTV demo</a>
+          <p>Photos and markings are examples.</p>
+        </div>
+      </div>
+    </section>
+
     <section id="highlights" class="section section-alt">
       <div class="container">
         <div class="section-heading">
@@ -734,7 +843,7 @@
         </div>
 
         <div class="grid-3">
-          <div class="industry-card">
+          <div class="industry-card" id="industry-hospitals">
             <div class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 12 8 12 10 6 14 18 16 12 21 12"/></svg>
             </div>
@@ -745,7 +854,7 @@
             </div>
           </div>
 
-          <div class="industry-card">
+          <div class="industry-card" id="industry-warehouses">
             <div class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21V9l6 4V9l6 4V5h8v16z"/><line x1="17" y1="17" x2="17" y2="17.01"/></svg>
             </div>
@@ -756,7 +865,7 @@
             </div>
           </div>
 
-          <div class="industry-card">
+          <div class="industry-card" id="industry-offices">
             <div class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="9" height="18" rx="1"/><rect x="16" y="10" width="4" height="11" rx="1"/><line x1="9" y1="21" x2="9" y2="17"/></svg>
             </div>
@@ -767,7 +876,7 @@
             </div>
           </div>
 
-          <div class="industry-card">
+          <div class="industry-card" id="industry-government">
             <div class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 3 21 8 3 8"/><line x1="5" y1="10" x2="5" y2="20"/><line x1="10" y1="10" x2="10" y2="20"/><line x1="14" y1="10" x2="14" y2="20"/><line x1="19" y1="10" x2="19" y2="20"/><line x1="4" y1="21" x2="20" y2="21"/></svg>
             </div>
@@ -778,7 +887,7 @@
             </div>
           </div>
 
-          <div class="industry-card">
+          <div class="industry-card" id="industry-banking">
             <div class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="6.5" y1="15" x2="10.5" y2="15"/></svg>
             </div>
@@ -789,7 +898,7 @@
             </div>
           </div>
 
-          <div class="industry-card">
+          <div class="industry-card" id="industry-residential">
             <div class="card-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 9v11h14V9"/><rect x="10" y="14" width="4" height="6"/></svg>
             </div>
@@ -1216,7 +1325,7 @@
 
     <a class="whatsapp-float" href="https://wa.me/919743876871?text=Hi%20Nextosis%2C%20I%27d%20like%20to%20know%20more%20about%20Nextosis%20Platform." target="_blank" rel="noopener" aria-label="Chat with Nextosis Technologies on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.06c-.24.68-1.42 1.3-1.95 1.35-.5.05-1.13.07-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.16-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.65-.14.26.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg></a>
 
-    <script src="main.js?v=26"></script>
+    <script src="main.js?v=27"></script>
     <script src="chatbot.js?v=2" defer></script>
   </body>
 </html>
