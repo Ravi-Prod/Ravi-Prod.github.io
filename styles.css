@@ -3394,7 +3394,6 @@ body {
   outline-offset: 3px;
 }
 
-
 @media (max-width: 860px) {
   .hs-slide {
     flex-direction: column;
@@ -4166,5 +4165,145 @@ body {
   .notfound.has-photo p {
     font-size: 16.5px;
     line-height: 1.6;
+  }
+}
+
+/* Navy footer, grouped like the menu. */
+@media screen {
+  .footer {
+    border: 0;
+    border-top: 4px solid #f7931e;
+    background: #0f1f3d;
+  }
+
+  .footer .brand-name {
+    color: #fff;
+  }
+
+  .footer .brand-mark {
+    box-sizing: content-box;
+    padding: 6px;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .footer-brand p,
+  .footer-col li,
+  .footer-col a:not(.btn),
+  .footer-bottom,
+  .footer-legal-links a {
+    color: #c6d2e6;
+  }
+
+  .footer-col li,
+  .footer-brand p {
+    font-size: 15px;
+  }
+
+  .footer-col h4 {
+    color: #ffab45;
+    font-size: 16px;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .footer-col a:not(.btn):hover,
+  .footer-legal-links a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .footer a:focus-visible {
+    outline: 3px solid #f7931e;
+    outline-offset: 3px;
+  }
+
+  .footer-social a {
+    border: 0;
+    background: #fff;
+    color: #0f1f3d;
+  }
+
+  .footer .footer-social a,
+  .footer .footer-social a:hover {
+    color: #0f1f3d;
+  }
+
+  .footer-contact li svg {
+    color: #ffab45;
+  }
+
+  .footer-col .footer-demo {
+    margin-top: 22px;
+    color: #0f1f3d;
+  }
+
+  .footer-brochure {
+    display: block;
+    width: max-content;
+    margin-top: 14px;
+    font-size: 15px;
+  }
+
+  .footer-bottom {
+    border-top-color: rgba(255, 255, 255, 0.16);
+  }
+}
+
+@media (min-width: 1101px) {
+  .footer-grid {
+    grid-template-columns: 1.35fr 1.35fr 1fr 0.8fr 1.1fr;
+    gap: 36px;
+  }
+
+  .footer-products ul {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 12px 24px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 24px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer-products,
+  .footer-contact {
+    grid-column: 1 / -1;
+  }
+
+  .footer-products ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 24px;
+  }
+
+  .footer-legal-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-demo {
+    width: 100%;
+  }
+
+  .footer-bottom {
+    padding-bottom: 96px;
+  }
+}
+
+/* No hairline where the hero photo starts. */
+@media (min-width: 861px) {
+  .hs-photo::after {
+    left: -1px;
   }
 }
