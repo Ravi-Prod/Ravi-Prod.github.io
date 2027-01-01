@@ -46,11 +46,6 @@
       text: "Nextosis Asset & Inventory helps you keep the right stock without the surprises. We can show you the details in a live demo.",
       link: "#nextosis-asset-inventory"
     },
-    ai: {
-      name: "Nextosis AI & Integration",
-      text: "Nextosis AI & Integration cuts routine typing and connects with the software you already use. We can show you the details in a live demo.",
-      link: "#nextosis-ai-integration"
-    },
     mobile: {
       name: "Nextosis Mobile",
       text: "Nextosis Mobile brings Nextosis to Android and iPhone for staff away from the desk. We can show you the details in a live demo.",
@@ -69,7 +64,6 @@
     { words: ["visitor", "gate pass", "pass", "vehicle", "gate"], product: "visitor" },
     { words: ["attendance", "biometric", "hr", "staff", "employee", "leave", "shift", "gps", "face"], product: "workforce" },
     { words: ["inventory", "stock", "warehouse", "purchase", "supplier", "asset", "batch"], product: "inventory" },
-    { words: ["ai", "ocr", "api", "integration", "hl7", "fhir", "webhook", "mqtt", "integrate"], product: "ai" },
     { words: ["app", "mobile", "android", "iphone", "ios"], product: "mobile" },
     { words: ["price", "pricing", "cost", "quote", "rate", "charges", "how much", "fee", "license", "licence"], reply: "pricing" },
     { words: ["cloud", "saas", "on-prem", "on premise", "on-premises", "own server", "install", "hosting", "deploy", "offline"], reply: "deploy" },
@@ -77,7 +71,7 @@
     { words: ["demo", "trial", "try", "see it", "walkthrough", "presentation"], reply: "demo" },
     { words: ["brochure", "pdf", "document", "catalogue", "catalog"], reply: "brochure" },
     { words: ["hardware", "device", "biometric terminal", "printer", "tv", "screen"], reply: "hardware" },
-    { words: ["custom", "customise", "customize", "develop", "new module", "report"], reply: "custom" },
+    { words: ["integration", "integrate", "api", "custom", "customise", "customize", "develop", "new module", "report"], reply: "custom" },
     { words: ["support", "training", "implementation", "go-live", "go live", "setup", "migration"], reply: "support" },
     { words: ["contact", "call", "phone", "email", "whatsapp", "talk", "human", "person", "someone"], reply: "contact" },
     { words: ["hi", "hello", "hey", "namaste", "good morning", "good evening"], reply: "hello" }
@@ -229,9 +223,9 @@
     switch (kind) {
       case "products":
         say(
-          "Nextosis Platform has products that work together on one secure core: Clinic, Hospital, Queue, Secure (CCTV, access control, patrols), Visitor, Workforce (attendance), Asset & Inventory, AI & Integration, and a mobile app. Which would you like to know about?"
+          "Nextosis Platform has products that work together on one secure core: Clinic, Hospital, Queue, Secure (CCTV, access control, patrols), Visitor, Workforce (attendance), Asset & Inventory and a mobile app. Which would you like to know about?"
         );
-        offer(["Clinic", "Hospital", "Queue", "Secure", "Visitor", "Workforce", "Inventory", "AI & Integration", "Mobile app"]);
+        offer(["Clinic", "Hospital", "Queue", "Secure", "Visitor", "Workforce", "Inventory", "Mobile app"]);
         return;
       case "fit":
         say("What kind of organization is it for?");
@@ -338,7 +332,6 @@
     "visitor": function () { describe("visitor"); },
     "workforce": function () { describe("workforce"); },
     "inventory": function () { describe("inventory"); },
-    "ai & integration": function () { describe("ai"); },
     "mobile app": function () { describe("mobile"); }
   };
 
@@ -386,7 +379,7 @@
   }
 
   function chipFor(key) {
-    return { clinic: "Clinic", hospital: "Hospital", queue: "Queue", secure: "Secure", visitor: "Visitor", workforce: "Workforce", inventory: "Inventory", ai: "AI & Integration", mobile: "Mobile app" }[key];
+    return { clinic: "Clinic", hospital: "Hospital", queue: "Queue", secure: "Secure", visitor: "Visitor", workforce: "Workforce", inventory: "Inventory", mobile: "Mobile app" }[key];
   }
 
   // ---- Demo / quote: collecting details --------------------------------

@@ -6138,3 +6138,29 @@ body {
     animation: none;
   }
 }
+
+/* Exact sizes: one page width, and equal cards in every group. */
+@media screen and (min-width: 861px) {
+  .mc {
+    display: grid;
+    align-items: center;
+    min-height: min(100vh, 880px);
+  }
+
+  .mc-in {
+    max-width: 1352px;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .hx-group {
+    min-height: 304px;
+  }
+}
+
+@media screen {
+  .hx-inds,
+  .cv-grid {
+    grid-auto-rows: 1fr;
+  }
+}
