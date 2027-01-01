@@ -354,6 +354,39 @@ document.querySelectorAll("[data-print]").forEach((button) => button.addEventLis
     schedule();
   }, { threshold: 0.35 }).observe(root);
   show(0);
+
+  // A product link opens that product in the circle; an industry link brings
+  // its card to the middle of the screen and marks it.
+  const names = ["clinic", "hospital", "lab", "pharmacy", "queue", "secure", "visitor", "workforce", "asset-inventory", "mobile"];
+  function open(hash, smooth) {
+    const behavior = smooth && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant";
+    const index = names.indexOf(hash.replace("#nextosis-", ""));
+    if (hash.startsWith("#nextosis-") && index >= 0) {
+      pick(index);
+      root.scrollIntoView({ behavior, block: "start" });
+      return true;
+    }
+    const card = hash.startsWith("#industry-") && document.getElementById(hash.slice(1));
+    if (card) {
+      document.querySelectorAll(".is-picked").forEach((el) => el.classList.remove("is-picked"));
+      card.classList.add("is-picked");
+      card.scrollIntoView({ behavior, block: "center" });
+      return true;
+    }
+    return false;
+  }
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#nextosis-"], a[href^="#industry-"]');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const hash = link.getAttribute("href");
+    if (!open(hash, true)) return;
+    event.preventDefault();
+    window.history.pushState(null, "", hash);
+  });
+  window.addEventListener("popstate", () => open(window.location.hash, false));
+  if (open(window.location.hash, false)) {
+    window.addEventListener("load", () => [60, 500, 1100].forEach((ms) => window.setTimeout(() => open(window.location.hash, false), ms)));
+  }
 })();
 
 // Home department tour: one app screen per desk, changing every 5 seconds
