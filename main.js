@@ -411,3 +411,8 @@ document.querySelectorAll("[data-print]").forEach((button) => button.addEventLis
   }, { threshold: 0.4 }).observe(root);
   show(0);
 })();
+
+// Footer year: always the current year from the visitor's date.
+document.querySelectorAll("[data-year]").forEach((el) => {
+  el.textContent = String(new Date().getFullYear());
+});
