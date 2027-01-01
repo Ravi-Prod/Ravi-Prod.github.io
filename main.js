@@ -512,3 +512,59 @@ document.querySelectorAll("[data-year]").forEach((el) => {
     mark();
   }
 })();
+
+// Careers: the open jobs, read from the BG platform (Platform > Job Openings).
+// Nothing open, or no answer: the page stays as it is, with its "send your resume" panel.
+(function () {
+  const section = document.querySelector("[data-openings]");
+  if (!section) return;
+  const make = (tag, className, text) => {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text) el.textContent = text;
+    return el;
+  };
+
+  function card(job) {
+    const item = make("li", "job");
+    const words = make("div");
+    words.append(make("h3", "", job.title));
+    words.append(make("p", "job-facts", [job.team, job.place, job.type].filter(Boolean).join(" · ")));
+    words.append(make("p", "", job.summary));
+    const points = (job.details || "").split("\n").map((line) => line.replace(/^[\s•*-]+/, "").trim()).filter(Boolean);
+    if (points.length) {
+      const more = make("details");
+      more.append(make("summary", "", "What we look for"));
+      const list = make("ul");
+      points.forEach((point) => list.append(make("li", "", point)));
+      more.append(list);
+      words.append(more);
+    }
+    const side = make("div", "job-side");
+    if (job.lastDate) {
+      const [year, month, day] = job.lastDate.split("-").map(Number);
+      const date = new Date(year, month - 1, day).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+      side.append(make("p", "", `Apply by ${date}`));
+    }
+    const apply = make("a", "btn hs-btn-main", "Apply");
+    apply.href = `mailto:info@nextosis.com?subject=${encodeURIComponent(`Application: ${job.title} (${job.place})`)}`;
+    apply.setAttribute("aria-label", `Apply for ${job.title}`);
+    side.append(apply);
+    item.append(words, side);
+    return item;
+  }
+
+  fetch(section.dataset.openings)
+    .then((response) => (response.ok ? response.json() : []))
+    .then((jobs) => {
+      if (!Array.isArray(jobs) || !jobs.length) return;
+      section.querySelector(".jobs").append(...jobs.map(card));
+      section.hidden = false;
+      document.querySelector("[data-cta]").textContent = "Don’t see your job? Send us your resume anyway";
+      const link = document.querySelector('.car-btns a[href="#work"]');
+      link.href = "#openings";
+      link.textContent = jobs.length === 1 ? "See 1 Open Job" : `See ${jobs.length} Open Jobs`;
+      if (window.location.hash === "#openings") section.scrollIntoView();
+    })
+    .catch(() => {});
+})();

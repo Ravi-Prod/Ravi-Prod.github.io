@@ -6721,3 +6721,90 @@ body {
     padding: 12px;
   }
 }
+
+/* Careers: open jobs */
+@media screen {
+  .hx .jobs {
+    display: grid;
+    gap: 18px;
+    margin: 36px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .job {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 48px;
+    padding: 28px 32px;
+    border: 1px solid #e3e8f2;
+    border-left: 6px solid #f7931e;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 4px 18px rgba(6, 32, 92, 0.06);
+  }
+
+  .job h3 {
+    font-size: 23px;
+  }
+
+  .hx .job .job-facts {
+    margin: 4px 0 10px;
+    color: #0b48c2;
+    font-weight: 600;
+  }
+
+  .job details {
+    margin-top: 14px;
+  }
+
+  .job summary {
+    width: fit-content;
+    color: #0b48c2;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .job details ul {
+    margin: 10px 0 0 20px;
+    padding: 0;
+    list-style: disc;
+  }
+
+  .job details li {
+    margin-bottom: 6px;
+    color: #34456e;
+  }
+
+  .job-side {
+    flex: none;
+    text-align: center;
+  }
+
+  .hx .job-side p {
+    margin-bottom: 12px;
+    font-size: 15px;
+  }
+
+  .job-side .btn {
+    min-width: 150px;
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 700px) {
+  .job {
+    display: block;
+    padding: 22px 20px;
+  }
+
+  .job-side {
+    margin-top: 20px;
+    text-align: left;
+  }
+
+  .job-side .btn {
+    width: 100%;
+  }
+}
