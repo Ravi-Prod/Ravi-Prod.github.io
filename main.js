@@ -416,3 +416,66 @@ document.querySelectorAll("[data-print]").forEach((button) => button.addEventLis
 document.querySelectorAll("[data-year]").forEach((el) => {
   el.textContent = String(new Date().getFullYear());
 });
+
+// Long text pages (legal and blog articles): a list of sections on the left
+// and a help card on the right, so the text sits across the whole page.
+(function () {
+  const text = document.querySelector(".legal-content");
+  if (!text) return;
+  const heads = Array.from(text.querySelectorAll("h2"));
+  const layout = document.createElement("div");
+  layout.className = "doc";
+  text.before(layout);
+
+  const nav = document.createElement("nav");
+  nav.className = "doc-nav";
+  nav.setAttribute("aria-label", "On this page");
+  const title = document.createElement("p");
+  title.textContent = "On this page";
+  const list = document.createElement("ol");
+  const links = heads.map((head, i) => {
+    if (!head.id) head.id = `section-${i + 1}`;
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = `#${head.id}`;
+    link.textContent = head.textContent.trim();
+    item.append(link);
+    list.append(item);
+    return link;
+  });
+  nav.append(title, list);
+
+  const help = document.createElement("aside");
+  help.className = "doc-help";
+  help.setAttribute("aria-label", "Contact us");
+  const article = text.classList.contains("blog-article");
+  const lines = article
+    ? ["See it in your own clinic", "We can show you with your own departments and prices.", "/#contact", "Request a Demo"]
+    : ["Have a question?", "Write to us or call, and our team will help you.", "mailto:info@nextosis.com", "Email us"];
+  const head = document.createElement("h2");
+  head.textContent = lines[0];
+  const body = document.createElement("p");
+  body.textContent = lines[1];
+  const button = document.createElement("a");
+  button.className = "btn btn-primary";
+  button.href = lines[2];
+  button.textContent = lines[3];
+  const phone = document.createElement("a");
+  phone.className = "doc-phone";
+  phone.href = "tel:+919743876871";
+  phone.textContent = "+91 97438 76871";
+  help.append(head, body, button, phone);
+
+  if (heads.length > 1) layout.append(nav);
+  layout.append(text, help);
+
+  function mark() {
+    let current = 0;
+    heads.forEach((item, i) => { if (item.getBoundingClientRect().top < 180) current = i; });
+    links.forEach((link, i) => link.classList.toggle("on", i === current));
+  }
+  if (heads.length) {
+    window.addEventListener("scroll", mark, { passive: true });
+    mark();
+  }
+})();
